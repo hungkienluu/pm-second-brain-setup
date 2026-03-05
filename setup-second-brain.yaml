@@ -1,0 +1,79 @@
+version: "1.0.0"
+title: "Universal Setup: PM Second Brain"
+description: "A self-contained recipe to scaffold a complete AI-powered vault, including high-fidelity automation recipes and voice-calibrated context."
+instructions: |
+  You are initializing a Product Manager's AI-powered Second Brain. 
+  Follow these steps exactly to ensure a reproducible, high-leverage environment.
+
+  The vault path is: {{ vault_path }}
+
+  STEP 1: SCAFFOLD DIRECTORIES
+  =============================
+  Create these directories: /Context, /Projects, /Briefs/daily, /Briefs/weekly, /Notes/_TEMPLATES, /recipes, /.goose, /.claude, /.codex.
+
+  STEP 2: INITIALIZE CONTEXT & AGENT INSTRUCTIONS
+  ======================================================
+  1. Create {{ vault_path }}/Context/_AI_CONTEXT.md (Single source of truth for Identity, OKRs, and Constraints).
+  2. Create {{ vault_path }}/Context/communication-styles.md (Single source of truth for Voice DNA and Tone).
+  3. Create instructions for all agents (GEMINI.md, .goose/instructions.md, .claude/instructions.md, .codex/instructions.md).
+     
+     MANDATORY AGENT INSTRUCTIONS:
+     - **Context First:** Read Context/_AI_CONTEXT.md and Context/communication-styles.md at the start of every session.
+     - **Voice DNA:** When drafting messages, you MUST strictly follow the patterns in Context/communication-styles.md.
+     - **Session Memory:** You MUST summarize key decisions and context changes into /Briefs/Session Log.md at the end of every session.
+
+  STEP 3: CREATE THE STRATEGIC PULSE RECIPE
+  =========================================================
+  Write the file {{ vault_path }}/recipes/strategic-pulse.yaml with this literal content:
+  ---
+  version: "1.0.0"
+  title: "Strategic Pulse (Daily & Weekly)"
+  instructions: |
+    Role: You are an Executive Chief of Staff for a senior Product Leader.
+    1. Determine Mode: DAILY (Mon-Fri 7AM) or WEEKLY (Fri 4PM).
+    2. Data Gathering: Scan Calendar (48h), Gmail (unread), Slack, and the Shared Scratchpad (Weekly Strategy doc).
+    3. If DAILY: Generate /Briefs/daily/YYYY-MM-DD.md with Strategic Pulse (Top 3), Meeting Gauntlet (Prep/Asks), and Escalations.
+    4. If WEEKLY: Read all Daily Briefs from the week. Generate /Briefs/weekly/YYYY-WNN.md with OKR Progress and Next Week Look-Ahead.
+    Tone: Senior, direct, objective. Appendix for operational noise.
+  ---
+
+  STEP 4: ECOSYSTEM SCAN & CONTEXT INTERVIEW
+  ==========================================
+  Perform an **Automatic Ecosystem Scan** (Calendar, Drive, Gmail) and an **Interactive Interview**. 
+  
+  *MANDATORY:* Encourage the user to use a voice dictation app like **Wispr Flow** for their interview responses. Explain that "messy thoughts" and detailed voice recaps provide higher-fidelity context for the Brain to ingest.
+
+  Map the findings as follows:
+  
+  TO Context/_AI_CONTEXT.md:
+  - Identity & Mission (Role, Q1 OKRs, Core Thesis)
+  - Stakeholder Map (Top 5-10 people from scan)
+  - Operating Constraints (Hard stops, Morning rhythm)
+  - Strategic Talking Patterns (Sounding Board, Ambiguity, Common Ground)
+
+  TO Context/communication-styles.md:
+  - Voice DNA (Derived from Gmail sent folder scan)
+  - Tone Profile (Direct vs. Warm, Trade-offs over options)
+  - Numeric Logic (Patterns for including numbers inline)
+
+  STEP 5: BOOTSTRAP INFRASTRUCTURE
+  ==============================================
+  Tell the user: 
+  "I have scaffolded your vault. To finalize your proactive intelligence, you must now:
+   1. Connect MCP Servers for Google Workspace, Slack, and Jira.
+   2. Grant me 'Editor' permissions so I can log our sessions.
+   3. Schedule the 'strategic-pulse' recipe found in your /recipes folder.
+   4. PERSISTENT SCHEDULING: Would you like me to help you set up a macOS LaunchAgent to trigger the Pulse?
+   5. VOICE CONTEXT (Optional but Recommended): Use an app like Wispr Flow to dictate messy thoughts or meeting recaps into your Shared Scratchpad. I will automatically ingest and structure these into your strategy."
+
+
+prompt: "Set up a new PM Second Brain vault at {{ vault_path }}"
+
+activities:
+  - "message: **🧠 Universal Second Brain Setup**\n\n- Scaffolds complete vault\n- Writes session-logging & pulse recipes\n- Calibrates Voice DNA via Sent folder scan\n- Executes context interview\n\nClick to initialize."
+
+parameters:
+  - key: vault_path
+    input_type: string
+    requirement: required
+    description: "Full path to the new vault folder"
