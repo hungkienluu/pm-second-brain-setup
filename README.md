@@ -4,6 +4,8 @@
 
 **The Solution:** A **PM Second Brain** is a reproducible, agentic vault that transforms AI from a "chat box" into a **Proactive Chief of Staff**. It passively ingests your ecosystem (Calendar, Gmail, Drive, Slack) and automatically generates a "Strategic Pulse" every morning, allowing you to move from "Backlog Manager" to "Product Editor."
 
+> **Pro-Tip for Product Leaders:** Use the Daily and Weekly brief templates to hard-code your squad\s operating culture. By customizing the AI\s "Strategic Altitude," you can automatically reinforce principles—like choosing **outcomes over shipping**, prioritizing **product sense over over-analysis**, or balancing **quant with qualitative feedback** in every automated update.
+
 ---
 
 ## 1. Quick Start: One-Click Setup
@@ -47,7 +49,7 @@ The system eliminates the "work about the work" by keeping you focused on levera
 
 ### **Conversational Leverage: Talking to your Brain**
 Because the AI has your full role context, you can talk to it to collapse ambiguity or find alignment:
-*   **Meeting Pre-Mortem:** *"Prep me for this product review. Stress-test it against my OKRs and help me think through the 'Hard Questions' leadership will ask."*
+*   **Meeting Pre-Mortem:** *"Prep me for this product review. Stress-test it against my OKRs and help me think through the 'Hard Questions\ leadership will ask."*
 *   **Framing Ambiguity:** *"I'm working through an ambiguous problem regarding [X]. Help me clarify how to frame this for the engineering leads based on our technical constraints."*
 *   **Finding Common Ground:** *"I'm talking to [Person] who sees this differently. What is the common denominator where we can find common ground based on their priorities?"*
 ### **The Mandatory Mantra (The Memory)**
